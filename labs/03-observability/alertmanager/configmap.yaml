@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: alertmanager-config
+  namespace: workshop
+data:
+  alertmanager.yml: |
+    route:
+      receiver: 'null'
+    receivers:
+    - name: 'null'

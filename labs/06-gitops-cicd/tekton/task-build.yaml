@@ -1,0 +1,24 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: build-and-push
+  namespace: tekton-workshop
+spec:
+  params:
+  - name: IMAGE
+    type: string
+  steps:
+  - name: build
+    image: gcr.io/kaniko-project/executor:latest
+    args:
+    - --dockerfile=Dockerfile
+    - --context=.
+    - --destination=$(params.IMAGE)
+    - --skip-tls-verify=true
+    volumeMounts:
+    - name: kaniko-secret
+      mountPath: /kaniko/.docker/
+  volumes:
+  - name: kaniko-secret
+    secret:
+      secretName: regcred

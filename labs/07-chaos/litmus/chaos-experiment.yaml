@@ -1,0 +1,18 @@
+apiVersion: litmuschaos.io/v1alpha1
+kind: ChaosExperiment
+metadata:
+  name: pod-cpu-hog
+  namespace: litmus
+spec:
+  definition:
+    scope: Namespaced
+    permissions:
+    - apiGroups: [""]
+      resources: ["pods", "events"]
+      verbs: ["create", "list", "get", "patch", "update", "delete"]
+    image: litmuschaos/go-runner:latest
+    args:
+    - -name=pod-cpu-hog
+    - -namespace=litmus
+    command:
+    - /bin/experiment

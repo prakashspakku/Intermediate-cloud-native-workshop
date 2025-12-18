@@ -1,0 +1,12 @@
+apiVersion: tekton.dev/v1beta1
+kind: PipelineRun
+metadata:
+  name: sample-pipeline-run
+  namespace: tekton-workshop
+spec:
+  pipelineRef:
+    name: sample-pipeline
+  params:
+  - name: IMAGE
+    value: yourrepo/sample-app:latest
+  serviceAccountName: tekton-sa

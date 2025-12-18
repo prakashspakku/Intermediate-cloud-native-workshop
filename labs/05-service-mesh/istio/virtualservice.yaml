@@ -1,0 +1,18 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: gateway-vs
+  namespace: workshop
+spec:
+  hosts:
+  - gateway
+  http:
+  - route:
+    - destination:
+        host: gateway.workshop.svc.cluster.local
+        subset: v1
+      weight: 80
+    - destination:
+        host: gateway.workshop.svc.cluster.local
+        subset: v2
+      weight: 20

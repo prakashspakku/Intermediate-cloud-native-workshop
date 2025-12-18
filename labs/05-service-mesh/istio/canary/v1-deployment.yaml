@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway-v1
+  namespace: workshop
+  labels:
+    app: gateway
+    version: v1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gateway
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: gateway
+        version: v1
+    spec:
+      containers:
+      - name: gateway
+        image: node:18-alpine
+        command: ["sh","-c"]
+        args: ["node -e "require('http').createServer((_,r)=>r.end('v1')).listen(8080)""]
+        ports:
+        - containerPort: 8080

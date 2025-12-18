@@ -1,0 +1,13 @@
+apiVersion: litmuschaos.io/v1alpha1
+kind: ChaosEngine
+metadata:
+  name: cpu-hog-engine
+  namespace: workshop
+spec:
+  appinfo:
+    appns: workshop
+    applabel: app=hello-web
+    appkind: Deployment
+  chaosServiceAccount: litmus-admin
+  experiments:
+  - name: pod-cpu-hog

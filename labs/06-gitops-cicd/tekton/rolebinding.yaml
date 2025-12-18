@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tekton-rb
+  namespace: workshop
+subjects:
+- kind: ServiceAccount
+  name: tekton-sa
+  namespace: tekton-workshop
+roleRef:
+  kind: ClusterRole
+  name: cluster-admin
+  apiGroup: rbac.authorization.k8s.io

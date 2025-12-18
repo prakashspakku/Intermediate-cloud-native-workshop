@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sample-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/your-org/cloud-native-workshop
+    targetRevision: HEAD
+    path: labs/02-helm-deploy/charts/sample-app
+    helm:
+      releaseName: sample-app
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: workshop
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
